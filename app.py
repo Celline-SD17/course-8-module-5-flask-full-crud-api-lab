@@ -12,6 +12,15 @@ class Event:
         return {"id": self.id, "title": self.title}
 
 # In-memory "database"
+@app.route('/')
+def index():
+    return ("Welcome to the Event API", 200)
+
+@app.route('/events')
+def get_events():
+    return jsonify([event.to_dict() for event in events])
+
+
 events = [
     Event(1, "Tech Meetup"),
     Event(2, "Python Workshop")
